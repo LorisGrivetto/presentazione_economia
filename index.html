@@ -31,7 +31,10 @@ body {
 }
 
 .container {
-    max-width: 900px;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
     background: rgba(255,255,255,0.05);
     backdrop-filter: blur(15px);
     padding: 40px;
@@ -39,24 +42,27 @@ body {
     box-shadow: 0 10px 40px rgba(0,0,0,0.4);
 }
 
-h1 {
-    font-size: 2.5rem;
-    color: #38bdf8;
-    margin-bottom: 20px;
+.text {
+    overflow-y: auto;
 }
 
-h3 {
-    margin-top: 25px;
-    color: #7dd3fc;
+img {
+    width: 100%;
+    max-height: 350px;
+    border-radius: 15px;
+    object-fit: contain;
+    background: #0f172a;
+    padding: 10px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #38bdf8;
 }
 
 p, li {
-    font-size: 1.1rem;
+    font-size: 1rem;
     line-height: 1.6;
-}
-
-ul {
-    padding-left: 20px;
 }
 
 .buttons {
@@ -77,12 +83,6 @@ button {
     font-weight: bold;
     border-radius: 30px;
     cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-}
-
-button:hover {
-    transform: translateY(-3px) scale(1.05);
 }
 
 .progress {
@@ -92,7 +92,6 @@ button:hover {
     height: 5px;
     background: #38bdf8;
     width: 0%;
-    transition: 0.3s;
 }
 
 @keyframes fade {
@@ -106,66 +105,88 @@ button:hover {
 
 <div class="progress" id="progress"></div>
 
+<!-- SLIDE 1 -->
 <div class="slide active">
 <div class="container">
+<div class="text">
 <h1>Domanda e Offerta</h1>
-<p><b>Domanda:</b> quantità di un bene richiesta dai consumatori.</p>
-<p><b>Offerta:</b> quantità di un bene disponibile sul mercato.</p>
-<h3>Relazione</h3>
-<p>Quando domanda e offerta si incontrano, determinano il prezzo.</p>
+<p>La <b>domanda</b> rappresenta la quantità di beni che i consumatori vogliono acquistare a un certo prezzo. L’<b>offerta</b> indica invece quanto i produttori sono disposti a vendere.</p>
+<p>Quando la domanda aumenta, i prezzi tendono a salire perché più persone vogliono acquistare lo stesso prodotto. Se invece l’offerta diminuisce, i beni diventano più rari e quindi più costosi.</p>
 <ul>
 <li>Domanda ↑ → Prezzo ↑</li>
 <li>Offerta ↓ → Prezzo ↑</li>
+<li>Equilibrio → prezzo stabile</li>
 </ul>
+</div>
+<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="Grafico domanda offerta">
 </div>
 </div>
 
+<!-- SLIDE 2 -->
 <div class="slide">
 <div class="container">
+<div class="text">
 <h1>Mercato Energetico</h1>
-<p>Principali produttori: USA, Arabia Saudita, Russia.</p>
-<p>Importazioni europee: Medio Oriente, Africa, USA.</p>
+<p>Il mercato energetico riguarda la produzione e distribuzione di petrolio e gas. I principali produttori sono Stati Uniti, Arabia Saudita e Russia.</p>
+<p>L’Europa importa energia da diversi paesi, soprattutto dal Medio Oriente, Africa e USA.</p>
 <ul>
-<li>Stretto di Hormuz → passaggio fondamentale</li>
-<li>Medio Oriente → area strategica globale</li>
+<li>Rotte marittime fondamentali</li>
+<li>Stretto di Hormuz = passaggio chiave</li>
+<li>Medio Oriente strategico per le risorse</li>
 </ul>
+</div>
+<img src="https://images.unsplash.com/photo-1581091870627-3f0b4f4c8f02" alt="Stretto di Hormuz">
 </div>
 </div>
 
+<!-- SLIDE 3 -->
 <div class="slide">
 <div class="container">
-<h1>Guerre e Impatto</h1>
-<p>Le guerre riducono produzione e commercio.</p>
+<div class="text">
+<h1>Guerre e Impatto Economico</h1>
+<p>Le guerre influenzano l’economia globale perché riducono la produzione e interrompono le rotte commerciali.</p>
+<p>Il conflitto in Ucraina ha ridotto le forniture di gas e cereali, mentre le tensioni in Medio Oriente influenzano il petrolio.</p>
 <ul>
 <li>Offerta ↓ → Prezzi ↑</li>
-<li>Settori colpiti: energia, trasporti, alimentare</li>
-<li>Effetti indiretti → inflazione generale</li>
+<li>Energia e trasporti colpiti</li>
+<li>Inflazione generale</li>
 </ul>
+</div>
+<img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c" alt="Mappa guerra Ucraina">
 </div>
 </div>
 
+<!-- SLIDE 4 -->
 <div class="slide">
 <div class="container">
+<div class="text">
 <h1>Speculazione</h1>
-<p>Strategia per guadagnare dalle variazioni di prezzo.</p>
+<p>La speculazione consiste nel comprare e vendere beni per ottenere profitto dalle variazioni di prezzo.</p>
+<p>Spesso i prezzi aumentano rapidamente a causa della paura e delle aspettative, ma scendono lentamente.</p>
 <ul>
 <li>Aumenti non sempre giustificati</li>
-<li>Prezzi salgono velocemente</li>
-<li>Scendono lentamente</li>
-<li>Paura e aspettative influenzano il mercato</li>
+<li>Mercato influenzato da emozioni</li>
+<li>Prezzi instabili</li>
 </ul>
+</div>
+<img src="https://images.unsplash.com/photo-1569025690938-a00729c9e1c1" alt="Grafico prezzi petrolio">
 </div>
 </div>
 
+<!-- SLIDE 5 -->
 <div class="slide">
 <div class="container">
-<h1>Riflessione</h1>
+<div class="text">
+<h1>Opinione e Riflessione</h1>
+<p>Gli aumenti dei prezzi sono spesso legati non solo a fattori reali, ma anche alla speculazione.</p>
+<p>I governi possono intervenire per stabilizzare i prezzi, ma non sempre è facile.</p>
 <ul>
-<li>Prezzi spesso influenzati da speculazione</li>
-<li>I governi dovrebbero intervenire</li>
-<li>I fenomeni economici sono complessi</li>
+<li>Speculazione importante</li>
+<li>Intervento statale possibile</li>
+<li>Fenomeni complessi</li>
 </ul>
-<p><b>Conclusione:</b> economia = domanda + politica + psicologia</p>
+</div>
+<img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e" alt="Economia globale">
 </div>
 </div>
 
