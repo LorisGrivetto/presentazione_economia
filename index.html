@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentazione Economia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    overflow: hidden;
+}
+
+.slide {
+    display: none;
+    height: 100vh;
+    padding: 60px;
+    box-sizing: border-box;
+    animation: fade 0.6s ease;
+}
+
+.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    max-width: 900px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+h3 {
+    margin-top: 25px;
+    color: #7dd3fc;
+}
+
+p, li {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+.buttons {
+    position: fixed;
+    bottom: 30px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    color: black;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: #38bdf8;
+    width: 0%;
+    transition: 0.3s;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(20px);} 
+    to {opacity: 1; transform: translateY(0);} 
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="slide active">
+<div class="container">
+<h1>Domanda e Offerta</h1>
+<p><b>Domanda:</b> quantità di un bene richiesta dai consumatori.</p>
+<p><b>Offerta:</b> quantità di un bene disponibile sul mercato.</p>
+<h3>Relazione</h3>
+<p>Quando domanda e offerta si incontrano, determinano il prezzo.</p>
+<ul>
+<li>Domanda ↑ → Prezzo ↑</li>
+<li>Offerta ↓ → Prezzo ↑</li>
+</ul>
+</div>
+</div>
+
+<div class="slide">
+<div class="container">
+<h1>Mercato Energetico</h1>
+<p>Principali produttori: USA, Arabia Saudita, Russia.</p>
+<p>Importazioni europee: Medio Oriente, Africa, USA.</p>
+<ul>
+<li>Stretto di Hormuz → passaggio fondamentale</li>
+<li>Medio Oriente → area strategica globale</li>
+</ul>
+</div>
+</div>
+
+<div class="slide">
+<div class="container">
+<h1>Guerre e Impatto</h1>
+<p>Le guerre riducono produzione e commercio.</p>
+<ul>
+<li>Offerta ↓ → Prezzi ↑</li>
+<li>Settori colpiti: energia, trasporti, alimentare</li>
+<li>Effetti indiretti → inflazione generale</li>
+</ul>
+</div>
+</div>
+
+<div class="slide">
+<div class="container">
+<h1>Speculazione</h1>
+<p>Strategia per guadagnare dalle variazioni di prezzo.</p>
+<ul>
+<li>Aumenti non sempre giustificati</li>
+<li>Prezzi salgono velocemente</li>
+<li>Scendono lentamente</li>
+<li>Paura e aspettative influenzano il mercato</li>
+</ul>
+</div>
+</div>
+
+<div class="slide">
+<div class="container">
+<h1>Riflessione</h1>
+<ul>
+<li>Prezzi spesso influenzati da speculazione</li>
+<li>I governi dovrebbero intervenire</li>
+<li>I fenomeni economici sono complessi</li>
+</ul>
+<p><b>Conclusione:</b> economia = domanda + politica + psicologia</p>
+</div>
+</div>
+
+<div class="buttons">
+<button onclick="prevSlide()">←</button>
+<button onclick="nextSlide()">→</button>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+const progress = document.getElementById("progress");
+
+function updateProgress() {
+    progress.style.width = ((current + 1) / slides.length) * 100 + "%";
+}
+
+function showSlide(index) {
+    slides[current].classList.remove("active");
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add("active");
+    updateProgress();
+}
+
+function nextSlide() {
+    showSlide(current + 1);
+}
+
+function prevSlide() {
+    showSlide(current - 1);
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
